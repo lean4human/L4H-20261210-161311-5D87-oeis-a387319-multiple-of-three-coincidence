@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $k$ and positive integer $m$, define the rational number\n\n$$f_k(m)=\\frac{2k\\bmod m}{m}.$$",
+      "id": "fraction_domain_and_definition",
+      "lean_fragment": "∀ k : ℕ,\n    (∃ m : ℕ, 6 ≤ m ∧ m ≤ k ∧ 3 ∣ m ∧ 3 * ((2 * k) % m) = m * ((2 * k) % 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a multiple $m$ of $3$ with $6\\le m\\le k$",
+      "id": "eligible_second_modulus",
+      "lean_fragment": "∃ m : ℕ, 6 ≤ m ∧ m ≤ k ∧ 3 ∣ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f_k(m)=f_k(3)$",
+      "id": "rational_equality",
+      "lean_fragment": "3 * ((2 * k) % m) = m * ((2 * k) % 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equal fractions may both be zero.",
+      "id": "zero_valued_coincidences",
+      "lean_fragment": "3 * ((2 * k) % m) = m * ((2 * k) % 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A composite $k$ is an integer greater than $1$ that is not prime.",
+      "id": "compositeness_convention",
+      "lean_fragment": "1 < k ∧ ¬Nat.Prime k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every $k$, there exists a multiple $m$ of $3$ with $6\\le m\\le k$ and $f_k(m)=f_k(3)$ if and only if $k$ is composite and $k\\notin\\{4,8,10,25\\}$?",
+      "id": "classification_both_directions_and_exceptions",
+      "lean_fragment": "∀ k : ℕ,\n    (∃ m : ℕ, 6 ≤ m ∧ m ≤ k ∧ 3 ∣ m ∧ 3 * ((2 * k) % m) = m * ((2 * k) % 3)) ↔\n      1 < k ∧ ¬Nat.Prime k ∧ k ∉ ({4, 8, 10, 25} : Finset ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7cb60c14b1ab532453003127126ef47debbb7d6d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses both directions over all natural numbers using equality of cross products. The positive denominators make this equivalent to equality of the original rational fractions, including zero-valued coincidences.",
+      "credit": "Kenneth J Scheller is credited as the OEIS entry author on October 24, 2025. The first COMMENTS paragraph is unsigned. Trureturing supplies the complete formal proof of its classification in the pinned classify declaration.",
+      "motivation": "The OEIS definition searches a range of second moduli. The conjecture asks whether compositeness and four explicit exceptions can decide sequence membership.",
+      "statement": "For every nonnegative integer $k$ and positive integer $m$, define the rational number\n\n$$f_k(m)=\\frac{2k\\bmod m}{m}.$$\n\nIs it true that for every $k$, there exists a multiple $m$ of $3$ with $6\\le m\\le k$ and $f_k(m)=f_k(3)$ if and only if $k$ is composite and $k\\notin\\{4,8,10,25\\}$?",
+      "title": "OEIS A387319 conjecture on coincidences of remainder fractions"
+    },
+    "zh": {
+      "contribution": "冻结目标对所有自然数刻画双向判别。分母均为正，因而 Lean 中的交叉乘积相等与原来的有理数分数相等完全等价，并且包含两分数同为零的情况。",
+      "credit": "OEIS 将 Kenneth J Scheller 列为条目作者，日期为 2025 年 10 月 24 日。COMMENTS 首段猜想未署名。Trureturing 的固定声明 classify 给出了这项分类的完整形式化证明。",
+      "motivation": "OEIS 的定义要在一段模数范围内寻找重合。猜想问，是否只需判断合数并排除四个明确的例外，就能判定整数是否属于该数列。",
+      "statement": "对每个非负整数 $k$ 和正整数 $m$，定义有理数\n\n$$f_k(m)=\\frac{2k\\bmod m}{m}.$$\n\n是否对每个 $k$，存在满足 $6\\le m\\le k$ 且 $f_k(m)=f_k(3)$ 的 $3$ 的倍数 $m$，当且仅当 $k$ 是合数且 $k\\notin\\{4,8,10,25\\}$？",
+      "title": "OEIS A387319 的余数分数重合猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161311-5D87-oeis-a387319-multiple-of-three-coincidence",
+  "review_scope": {
+    "boundary_cases": "At 0 and 1 both sides are false, and at 4 the witness range is empty. The finite exception checks at 8, 10 and 25 match the source data. The equality at 6 uses two zero remainders.",
+    "correspondence": {
+      "conclusion": "For each natural k there is such a witness giving equality at 3 exactly when k is composite and outside the finset with entries 4, 8, 10 and 25.",
+      "correspondence": "Positive denominators justify cross multiplication in both directions. The source range and step match the Lean existential bounds and divisibility, and the four exceptions match the Lean finset.",
+      "definitions": "For natural k and positive m, use the rational fraction with least nonnegative remainder of 2k modulo m as numerator and m as denominator. Composite means greater than 1 and not prime.",
+      "hypotheses": "The second modulus is a multiple of 3 satisfying 6 ≤ m ≤ k. This is exactly a positive multiple of 3 distinct from 3 in the source range, and zero-valued coincidences are allowed.",
+      "reviewer": "site-review-jeooWBnQVR3yszq54LEutqfJ8oMw7slafR66vycK79w",
+      "scope": "The fixed proposition is the first COMMENTS conjecture. The neighboring remark about smallest moduli and R. J. Mathar’s conjecture comparing the indexed terms of A387319 and A343311 have separate source positions.",
+      "source_statement": "OEIS A387319 revision 69, COMMENTS paragraph one, with the sequence heading and the exact rational equality tests in MATHEMATICA and PROG."
+    },
+    "dependencies": "The proposition uses Mathlib natural remainder, natural primality, divisibility and finset membership. The source-to-target correspondence uses positive-denominator rational arithmetic. The solution cites the pinned Trureturing classify theorem.",
+    "domains": "Lean uses natural k and m. The source membership code searches positive k, and its range test extends to k = 0 with no admissible witnesses.",
+    "nonvacuity": "The source example k = 14 has witness m = 12 and common value 1/3. Its prime example k = 13 has no equality at an eligible second modulus.",
+    "preparer": "site-publication-7cb60c14b1ab532453003127126ef47debbb7d6d",
+    "reviewer": "site-review-jeooWBnQVR3yszq54LEutqfJ8oMw7slafR66vycK79w",
+    "source_sha256": "986f5388a6c2e9f195001406db781b09e9f11f0d358e36925362569d4d405f60",
+    "target_digest": "6846573df1128ae10b7e9f46e1f4be8abbf2f0849ef33f8777430cec6dd0d186"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenneth J Scheller"
+    ],
+    "locator": "OEIS A387319, COMMENTS, first paragraph beginning “Conjecture: Every composite number, except 4, 8, 10, and 25”. The heading defines the fractions, and the MATHEMATICA and PROG fields test equality at 3 and a larger multiple of 3.",
+    "path": "README.md",
+    "prior_credit": "Kenneth J Scheller is credited as the OEIS entry author. The first COMMENTS paragraph is unsigned. At revision 5c944556f920f3b2806b458e82866ad0544e7b5b, Trureturing’s D5.S3.Arith.Congruence.MultipleOfThreeCoincidence.classify proves both directions for all natural numbers. Its Coincides predicate uses the cross-multiplied equality of the two rational fractions.",
+    "revision": "7cb60c14b1ab532453003127126ef47debbb7d6d",
+    "sha256": "986f5388a6c2e9f195001406db781b09e9f11f0d358e36925362569d4d405f60"
+  },
+  "source_digest": "986f5388a6c2e9f195001406db781b09e9f11f0d358e36925362569d4d405f60",
+  "sources": {
+    "README.md": {
+      "sha256": "986f5388a6c2e9f195001406db781b09e9f11f0d358e36925362569d4d405f60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    (∃ m : ℕ, 6 ≤ m ∧ m ≤ k ∧ 3 ∣ m ∧ 3 * ((2 * k) % m) = m * ((2 * k) % 3)) ↔\n      1 < k ∧ ¬Nat.Prime k ∧ k ∉ ({4, 8, 10, 25} : Finset ℕ)\n",
+    "state": "preparing",
+    "target_digest": "6846573df1128ae10b7e9f46e1f4be8abbf2f0849ef33f8777430cec6dd0d186"
+  },
+  "target_id": "proposition"
+}
