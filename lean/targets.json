@@ -24,6 +24,30 @@
           "value": "这一分类只需判断整数是否为合数并排除四个例外，即可判定它是否属于 A387319，省去对候选模数的逐个搜索。"
         }
       },
+      "review": {
+        "boundary_cases": "At 0 and 1 both sides are false, and at 4 the witness range is empty. The finite exception checks at 8, 10 and 25 match the source data. The equality at 6 uses two zero remainders.",
+        "correspondence": {
+          "conclusion": "For each natural k there is such a witness giving equality at 3 exactly when k is composite and outside the finset with entries 4, 8, 10 and 25.",
+          "correspondence": "Positive denominators justify cross multiplication in both directions. The source range and step match the Lean existential bounds and divisibility, and the four exceptions match the Lean finset.",
+          "definitions": "For natural k and positive m, use the rational fraction with least nonnegative remainder of 2k modulo m as numerator and m as denominator. Composite means greater than 1 and not prime.",
+          "hypotheses": "The second modulus is a multiple of 3 satisfying 6 ≤ m ≤ k. This is exactly a positive multiple of 3 distinct from 3 in the source range, and zero-valued coincidences are allowed.",
+          "reviewer": "site-review-jeooWBnQVR3yszq54LEutqfJ8oMw7slafR66vycK79w",
+          "scope": "The fixed proposition is the first COMMENTS conjecture. The neighboring remark about smallest moduli and R. J. Mathar’s conjecture comparing the indexed terms of A387319 and A343311 have separate source positions.",
+          "source_statement": "OEIS A387319 revision 69, COMMENTS paragraph one, with the sequence heading and the exact rational equality tests in MATHEMATICA and PROG."
+        },
+        "dependencies": "The proposition uses Mathlib natural remainder, natural primality, divisibility and finset membership. The source-to-target correspondence uses positive-denominator rational arithmetic. The solution cites the pinned Trureturing classify theorem.",
+        "domains": "Lean uses natural k and m. The source membership code searches positive k, and its range test extends to k = 0 with no admissible witnesses.",
+        "evidence": {
+          "audit_sha256": "c65e9c2c8b367a0362a558bd982415db272d8eb455b8aab431664f19e1e053e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9aba1563f6a507da8febf5670d75a3bf0648b1413fa645805c48805b4c10352c"
+        },
+        "nonvacuity": "The source example k = 14 has witness m = 12 and common value 1/3. Its prime example k = 13 has no equality at an eligible second modulus.",
+        "preparer": "site-publication-7cb60c14b1ab532453003127126ef47debbb7d6d",
+        "reviewer": "site-review-jeooWBnQVR3yszq54LEutqfJ8oMw7slafR66vycK79w",
+        "source_sha256": "986f5388a6c2e9f195001406db781b09e9f11f0d358e36925362569d4d405f60",
+        "target_digest": "6846573df1128ae10b7e9f46e1f4be8abbf2f0849ef33f8777430cec6dd0d186"
+      },
       "source": {
         "authors": [
           "Kenneth J Scheller"
@@ -34,7 +58,7 @@
         "revision": "7cb60c14b1ab532453003127126ef47debbb7d6d",
         "sha256": "986f5388a6c2e9f195001406db781b09e9f11f0d358e36925362569d4d405f60"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6846573df1128ae10b7e9f46e1f4be8abbf2f0849ef33f8777430cec6dd0d186"
     }
   }

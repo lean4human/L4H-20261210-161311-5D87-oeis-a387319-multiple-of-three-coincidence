@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The standalone definition allows all positive m, including 1. Only 3 and eligible m at least 6 are compared in the proposition.",
+      "clause": "fraction_domain_and_definition",
+      "conclusion": "The target records the numerators by (2 * k) % m and (2 * k) % 3. Multiplication by the opposite positive denominator expresses the defined rational fractions.",
+      "definitions": "The OEIS heading and exact Fraction code give the least nonnegative remainder of 2k modulo m, divided by m as a rational number.",
+      "dependencies": "The correspondence uses ordinary natural-number remainder and exact rational arithmetic. No auxiliary hypothesis about primality or coprimality is needed to define a fraction.",
+      "hypotheses": "The reference denominator is the positive integer 3. A witness denominator is positive by 6 ≤ m, so no division by zero enters the comparison.",
+      "nonvacuity": "The OEIS example k = 14 is in the stated domain and gives the rational value 1/3 at both m = 3 and m = 12.",
+      "quantifiers": "The fraction notation is defined for every natural k and every positive integer m. The target then quantifies universally over natural k.",
+      "scope_and_credit": "This clause comes from the OEIS heading and executable definitions. Kenneth J Scheller is credited as the entry author, and the first conjecture comment is unsigned.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range is empty when k < 6. The upper endpoint is included when it is a multiple of 3, as the witness m = k = 6 illustrates.",
+      "clause": "eligible_second_modulus",
+      "conclusion": "The candidate moduli are exactly 6, 9, 12 and successive multiples of 3 through k, as in the OEIS Mathematica and Python code.",
+      "definitions": "The phrase another multiple of 3 in the OEIS range 1 through k means a positive multiple other than 3. Its least possible value is 6.",
+      "dependencies": "The lower bound is obtained from positivity, divisibility and the exclusion of 3. The upper bound is the source limit k, with no further factorization constraint.",
+      "hypotheses": "The same witness must satisfy both inclusive bounds and divisibility by 3. The range does not allow m = 3 to witness a coincidence with itself.",
+      "nonvacuity": "The eligible range for k = 14 contains 12, which gives the coincidence stated in the source example.",
+      "quantifiers": "For each universally quantified k the modulus m is existentially quantified on the left of the equivalence and may depend on k.",
+      "scope_and_credit": "This is the witness in the first COMMENTS paragraph only. The second paragraph discusses the smallest witness and does not restrict this existence claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sign or value of a numerator is unrestricted beyond the remainder convention. A zero numerator is valid and the equality test includes zero on both sides.",
+      "clause": "rational_equality",
+      "conclusion": "The cross product is equivalent to f_k(m) = f_k(3). Comparing the raw residues or using natural-number quotient would change the condition.",
+      "definitions": "The source code compares rational fractions exactly. Each Lean factor multiplies the remainder by the denominator of the other fraction.",
+      "dependencies": "This equivalence uses exact rational fraction arithmetic with nonzero denominators. The edition’s examples and both code listings confirm the intended test.",
+      "hypotheses": "Both denominators are positive because one is 3 and the other satisfies 6 ≤ m. Multiplying by their product is reversible.",
+      "nonvacuity": "For k = 14 and m = 12 the remainders are 4 and 1. The products 3 × 4 and 12 × 1 coincide and the common fraction is 1/3.",
+      "quantifiers": "Equality compares the fraction at the chosen existential m with the one at the fixed modulus 3, using the same universally quantified k.",
+      "scope_and_credit": "The source defines the equality condition. The pinned Trureturing predicate Coincides records it using the exact cross product appearing in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first OEIS listed member k = 6 has both fractions zero at m = 3 and m = 6. The rule still excludes unrelated moduli such as m = 1 or m = 2.",
+      "clause": "zero_valued_coincidences",
+      "conclusion": "When both remainders vanish, the two fractions and both cross products are equal. Such a pair counts toward the coincidence classification.",
+      "definitions": "Least nonnegative remainder includes zero for divisibility. Neither the OEIS Fraction equality test nor the Lean equality excludes that case.",
+      "dependencies": "The sequence heading allows all remainders and the MATHEMATICA and PROG code compare the fractions directly, without any filter on their sign.",
+      "hypotheses": "The admissible witness and denominator conditions are unchanged when the residues vanish. No positive-remainder hypothesis occurs in the target.",
+      "nonvacuity": "The source data start at 6 and the range contains m = 6 at that k. This gives an actual zero-valued witness rather than an empty admissible interval.",
+      "quantifiers": "A witness is still required at each k satisfying the criterion. The definition permits a zero common value for the very same existential witness.",
+      "scope_and_credit": "The zero case belongs to the first conjecture and is present in Coincides. The nearby cross-reference A387426 has a different nonzero-fraction condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty modulus ranges at 0 and 1 make the left side false. The explicit strict bound makes the right side false as well.",
+      "clause": "compositeness_convention",
+      "conclusion": "The right side therefore distinguishes primes, nonexceptional composites, exceptional composites and the integers 0 and 1.",
+      "definitions": "For natural numbers above 1, being composite is equivalent to not being prime. The Lean conjunction makes the lower bound explicit.",
+      "dependencies": "The definition uses Mathlib Nat.Prime. No unspoken convention classifies 0 or 1 as composite, and no additional prime convention is introduced.",
+      "hypotheses": "The condition 1 < k and the absence of primality are conjuncts of the right side alongside exclusion of the four named values.",
+      "nonvacuity": "The OEIS examples separate the prime 13 and composite 14. The existence test is false at 13 and true at 14, consistent with the right side.",
+      "quantifiers": "Compositeness is tested for the universally quantified natural number k. There is no separate global assumption that k is composite.",
+      "scope_and_credit": "The source first comment identifies composites and primes as separate cases. The site writes their criterion as a single equivalence over natural numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source table omits 4, 8, 10 and 25. The exact fraction test has no witness at those values, including the empty range at 4. The extension to 0 and 1 is false on both sides.",
+      "clause": "classification_both_directions_and_exceptions",
+      "conclusion": "Every nonexceptional composite must have a coincidence, and any k with a coincidence must be such a composite. This rules out primes and the four exceptions.",
+      "definitions": "The left side is the OEIS coincidence condition at 3 and another eligible multiple of 3. The right side is compositeness and nonmembership in the four-element finset.",
+      "dependencies": "Both directions are anchored to the first COMMENTS paragraph, the heading and the source test. The pinned classify statement independently has this same proposition after unfolding Coincides.",
+      "hypotheses": "There is no standing assumption of compositeness or primality. Eligibility constrains m, while 1 < k, nonprimality and nonmembership constrain k on the right.",
+      "nonvacuity": "The source shows a positive case at 14 and a prime negative case at 13, and its table includes 6. The equivalence applies beyond the reported check through 10^5.",
+      "quantifiers": "The target states an equivalence for every natural k without an upper cutoff. Its witness quantifier belongs precisely to the coincidence side.",
+      "scope_and_credit": "Revision 69 calls this a conjecture, with an unsigned first comment and finite empirical checking. Trureturing proves this whole claim. Mathar’s indexed A343311 equality is a separate conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9aba1563f6a507da8febf5670d75a3bf0648b1413fa645805c48805b4c10352c",
+  "repository": "lean4human/L4H-20261210-161311-5D87-oeis-a387319-multiple-of-three-coincidence",
+  "reviewer_operation": "site-review-jeooWBnQVR3yszq54LEutqfJ8oMw7slafR66vycK79w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS heading and first COMMENTS paragraph specify the rational test, reference modulus, other multiples of 3 through k, four exceptions and exclusion of all primes. The MATHEMATICA and PROG blocks confirm the exact bounded search and exact rational equality, including zero. The source table and finite exception checks support the reading that all four exceptions fail the test. The two-sided natural-number target captures the full classification, including false cases at 0 and 1. The empirical bound describes the evidence in the source. The separate comments about a first witness and A343311 concern distinct statements.",
+  "source_digest": "986f5388a6c2e9f195001406db781b09e9f11f0d358e36925362569d4d405f60",
+  "target_id": "proposition"
+}
